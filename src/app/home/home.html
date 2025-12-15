@@ -1,0 +1,115 @@
+<!-- Hero Section -->
+<header class="bg-dark text-white py-5"
+    style="background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80') no-repeat center center/cover; min-height: 60vh; display: flex; align-items: center;">
+    <div class="container text-center">
+        <h1 class="display-3 fw-bold mb-4 text-white" style="font-family: var(--font-family-serif);">Discover Timeless
+            Elegance
+        </h1>
+        <p class="lead mb-5 text-white mx-auto" style="max-width: 600px;">Explore our curated collection of
+            premium products designed to elevate your lifestyle.</p>
+        <a routerLink="card" class="btn btn-light btn-lg px-5 py-3 rounded-pill fw-bold text-uppercase ls-1">Shop
+            Now</a>
+    </div>
+</header>
+
+<!-- Features Section -->
+<section class="py-5 bg-white">
+    <div class="container py-5">
+        <div class="row g-4 text-center">
+            <div class="col-md-4">
+                <div class="p-4 border rounded hover-shadow h-100">
+                    <i class="fas fa-shipping-fast fa-3x mb-3 text-secondary"></i>
+                    <h4 class="fw-bold fs-5">Free Shipping</h4>
+                    <p class="text-muted small">On all orders over $50. Global delivery available.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-4 border rounded hover-shadow h-100">
+                    <i class="fas fa-undo fa-3x mb-3 text-secondary"></i>
+                    <h4 class="fw-bold fs-5">Easy Returns</h4>
+                    <p class="text-muted small">30-day return policy for your peace of mind.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-4 border rounded hover-shadow h-100">
+                    <i class="fas fa-lock fa-3x mb-3 text-secondary"></i>
+                    <h4 class="fw-bold fs-5">Secure Payment</h4>
+                    <p class="text-muted small">100% secure payment processing.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Trending Section (Carousel) -->
+<section class="py-5 bg-light">
+    <div class="container py-5">
+        <h2 class="section-title text-center mb-5">Trending Now</h2>
+
+        <div id="trendingCarousel" class="carousel slide rounded shadow-lg overflow-hidden" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#trendingCarousel" data-bs-slide-to="0" class="active"
+                    aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#trendingCarousel" data-bs-slide-to="1"
+                    aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#trendingCarousel" data-bs-slide-to="2"
+                    aria-label="Slide 3"></button>
+            </div>
+            <div class="carousel-inner">
+                <div class="carousel-item active" style="height: 500px;">
+                    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+                        class="d-block w-100 h-100 object-fit-cover" alt="Fashion Trends">
+                    <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 p-3 rounded">
+                        <h3 class="fw-bold text-white">Latest Fashion Trends</h3>
+                        <p class="text-light">Discover the season's hottest styles.</p>
+                    </div>
+                </div>
+                <div class="carousel-item" style="height: 500px;">
+                    <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+                        class="d-block w-100 h-100 object-fit-cover" alt="Tech Gadgets">
+                    <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 p-3 rounded">
+                        <h3 class="fw-bold text-white">Smart Living</h3>
+                        <p class="text-light">Upgrade your home with modern electronics.</p>
+                    </div>
+                </div>
+                <div class="carousel-item" style="height: 500px;">
+                    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+                        class="d-block w-100 h-100 object-fit-cover" alt="Home Decor">
+                    <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 p-3 rounded">
+                        <h3 class="fw-bold text-white">Elegant Interiors</h3>
+                        <p class="text-light">Transform your space with premium decor.</p>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#trendingCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#trendingCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+
+        <div class="text-center mt-5">
+            <a routerLink="card" class="btn btn-dark btn-lg px-5 rounded-pill">View All Products</a>
+        </div>
+    </div>
+</section>
+
+<!-- Newsletter Section -->
+<section class="py-5 bg-white">
+    <div class="container py-5 text-center">
+        <h2 class="mb-3" style="font-family: var(--font-family-serif);">Join Our Newsletter</h2>
+        <p class="text-muted mb-4">Subscribe to our newsletter and get 10% off your first purchase</p>
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="input-group mb-3">
+                    <input type="text" class="form-control form-control-lg" placeholder="Your email address"
+                        aria-label="Recipient's username">
+                    <button class="btn btn-dark px-4" type="button">Subscribe</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

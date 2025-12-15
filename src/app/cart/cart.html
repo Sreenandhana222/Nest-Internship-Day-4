@@ -1,0 +1,95 @@
+<div class="container py-5">
+    <h2 class="section-title text-center mb-5">Shopping Cart</h2>
+
+    <div class="row g-5" *ngIf="cartItems.length > 0">
+        <!-- Cart Items -->
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table align-middle mb-0">
+                            <thead class="bg-light">
+                                <tr>
+                                    <th class="border-0 p-3">Product</th>
+                                    <th class="border-0 p-3">Price</th>
+                                    <th class="border-0 p-3">Quantity</th>
+                                    <th class="border-0 p-3">Total</th>
+                                    <th class="border-0 p-3"></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let item of cartItems">
+                                    <td class="p-3">
+                                        <div class="d-flex align-items-center">
+                                            <img [src]="item.image" [alt]="item.title" class="rounded border me-3"
+                                                style="width: 60px; height: 60px; object-fit: cover;">
+                                            <div>
+                                                <h6 class="mb-0 text-truncate" style="max-width: 150px;">{{item.title}}
+                                                </h6>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="p-3">${{item.price}}</td>
+                                    <td class="p-3">
+                                        <div class="input-group input-group-sm" style="width: 100px;">
+                                            <button class="btn btn-outline-secondary" type="button">-</button>
+                                            <input type="text" class="form-control text-center" [value]="item.quantity">
+                                            <button class="btn btn-outline-secondary" type="button">+</button>
+                                        </div>
+                                    </td>
+                                    <td class="p-3 fw-bold">${{(item.price * item.quantity) | number:'1.2-2'}}</td>
+                                    <td class="p-3 text-end">
+                                        <button class="btn btn-link text-danger p-0"><i
+                                                class="fas fa-trash-alt"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-4">
+                <a routerLink="/card" class="btn btn-outline-dark"><i class="fas fa-arrow-left me-2"></i> Continue
+                    Shopping</a>
+            </div>
+        </div>
+
+        <!-- Order Summary -->
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold mb-4">Order Summary</h5>
+                    <div class="d-flex justify-content-between mb-3">
+                        <span class="text-muted">Subtotal</span>
+                        <span class="fw-bold">${{subtotal | number:'1.2-2'}}</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-3">
+                        <span class="text-muted">Tax (10%)</span>
+                        <span class="fw-bold">${{tax | number:'1.2-2'}}</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-3">
+                        <span class="text-muted">Shipping</span>
+                        <span class="text-success">Free</span>
+                    </div>
+                    <hr class="my-4">
+                    <div class="d-flex justify-content-between mb-4">
+                        <span class="fw-bold h5 mb-0">Total</span>
+                        <span class="fw-bold h5 mb-0">${{total | number:'1.2-2'}}</span>
+                    </div>
+                    <button class="btn btn-dark w-100 btn-lg rounded-pill py-3">Proceed to Checkout</button>
+                </div>
+            </div>
+            <div class="mt-4 text-center">
+                <i class="fas fa-lock text-secondary me-2"></i> <small class="text-muted">Secure Checkout</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Empty Cart State -->
+    <div class="text-center py-5" *ngIf="cartItems.length === 0">
+        <i class="fas fa-shopping-cart fa-4x text-muted mb-4 opacity-50"></i>
+        <h3 class="fw-bold mb-3">Your cart is currently empty.</h3>
+        <p class="text-muted mb-4">Looks like you haven't added anything to your cart yet.</p>
+        <a routerLink="/card" class="btn btn-dark btn-lg rounded-pill px-5">Start Shopping</a>
+    </div>
+</div>

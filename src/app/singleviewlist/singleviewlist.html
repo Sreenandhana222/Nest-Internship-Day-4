@@ -1,0 +1,55 @@
+<div class="container py-5" *ngIf="singleproduct">
+    <div class="row g-5 align-items-center">
+        <!-- Product Image -->
+        <div class="col-md-6">
+            <div class="bg-light rounded overflow-hidden">
+                <img [src]="singleproduct.images ? singleproduct.images[0] : singleproduct.thumbnail"
+                    [alt]="singleproduct.title" class="img-fluid w-100 object-fit-contain" style="max-height: 500px;">
+            </div>
+            <div class="d-flex gap-2 mt-3 overflow-auto" *ngIf="singleproduct.images?.length > 1">
+                <img *ngFor="let img of singleproduct.images" [src]="img" class="rounded border"
+                    style="width: 80px; height: 80px; object-fit: cover; cursor: pointer;">
+            </div>
+        </div>
+
+        <!-- Product Details -->
+        <div class="col-md-6">
+            <div class="ps-lg-4">
+                <span class="badge bg-dark text-white mb-2 text-uppercase">{{singleproduct.brand}}</span>
+                <span class="badge bg-light text-dark border mb-2 ms-2 text-uppercase">{{singleproduct.category}}</span>
+
+                <h1 class="display-5 fw-bold mb-3">{{singleproduct.title}}</h1>
+
+                <div class="d-flex align-items-center mb-4">
+                    <span class="h2 mb-0 fw-bold me-3 text-primary">${{singleproduct.price}}</span>
+                    <span class="text-muted text-decoration-line-through me-3"
+                        *ngIf="singleproduct.discountPercentage">${{(singleproduct.price / (1 -
+                        singleproduct.discountPercentage/100)) | number:'1.2-2'}}</span>
+                    <div class="text-warning">
+                        <i class="fas fa-star"></i> {{singleproduct.rating}}
+                    </div>
+                </div>
+
+                <p class="lead text-muted mb-4">{{singleproduct.description}}</p>
+
+                <div class="d-flex align-items-center mb-4">
+                    <span class="fw-bold me-3" *ngIf="singleproduct.stock > 0">Stock: <span
+                            class="text-success">{{singleproduct.stock}} available</span></span>
+                    <span class="fw-bold text-danger" *ngIf="singleproduct.stock === 0">Out of Stock</span>
+                </div>
+
+                <div class="d-flex gap-3">
+                    <button class="btn btn-dark btn-lg flex-grow-1 rounded-pill">Add to Cart</button>
+                    <button class="btn btn-outline-dark btn-lg rounded-circle"><i class="far fa-heart"></i></button>
+                </div>
+
+                <div class="mt-5 border-top pt-4">
+                    <div class="d-flex gap-4 small text-muted">
+                        <div><i class="fas fa-truck me-2"></i> Free Delivery</div>
+                        <div><i class="fas fa-undo me-2"></i> 30 Days Return</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
